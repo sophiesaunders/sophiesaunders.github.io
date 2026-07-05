@@ -24,7 +24,7 @@ hr {
 	border-radius: 50%;
 	width: 200px;
 	height: 200px;
-	box-shadow: 0 4px 6px 0 rbga(34, 60, 80, 0.16);
+	box-shadow: 0 4px 6px 0 rgba(34, 60, 80, 0.9);
 	transition: all ease-in-out 0.2s;
 	object-fit: cover;
 }
@@ -71,15 +71,11 @@ hr {
 }
 .project-img {
 	border-radius: 5px;
-	box-shadow: 0 4px 6x 0 rgba(34, 60, 80, 0.16);
+	box-shadow: 0 4px 6px 0 rgba(34, 60, 80, 0.16);
 	transition: all ease-out 0.3s;
 	width: 300px;
 	height: 300px;
 	object-fit: cover;
-}
-.project-img:hover {
-	filter: brightness(.30);
-	box-shadow: 0 8px 12px 0 rgba(34, 60, 80, 0.16);
 }
 .project-img-wrapper {
 	justify-self: center;
@@ -93,6 +89,10 @@ hr {
 	.project-img {
 		filter: brightness(.20);
 	}
+}
+.project-img-wrapper:hover .project-img {
+    filter: brightness(.20);
+    box-shadow: 0 8px 12px 0 rgba(34, 60, 80, 0.16);
 }
 .project-img-wrapper > p {
 	position: absolute;
