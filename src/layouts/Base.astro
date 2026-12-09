@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Set the theme before first paint so there is no flash of the wrong colours. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const apply = (theme) => { root.dataset.theme = theme; };
+        apply(saved === 'light' || saved === 'dark' ? saved : media.matches ? 'dark' : 'light');
+        media.addEventListener('change', (e) => {
+          let s = null;
+          try { s = localStorage.getItem('theme'); } catch {}
+          if (!s) apply(e.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

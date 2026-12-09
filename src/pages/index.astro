@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import ContactForm from '../components/ContactForm.astro';
+import profile from '../assets/profile.jpg';
+import birthdayBuzzLogo from '../assets/birthday-buzz.png';
+import tunioLogo from '../assets/tunio.jpg';
+import frugalZoomerLogo from '../assets/frugal-zoomer.png';
+import hikingPhoto from '../assets/peaks.jpg';
+
+const links = {
+  github: 'https://github.com/sophiesaunders',
+  linkedin: 'https://www.linkedin.com/in/sophieasaunders',
+  blog: 'https://frugalzoomer.com',
+  resume: '/Resume_SophieSaunders.pdf',
+};
+
+type ProjectLink = { label: string; href?: string };
+// To show app screenshots under a project, import images from src/assets/screenshots/ and add
+// e.g. `screenshots: [{ src: myShot, alt: 'Today view on iPhone' }]` to that project.
+type Screenshot = { src: ImageMetadata; alt: string };
+const projects: {
+  name: string;
+  logo: ImageMetadata;
+  logoAlt: string;
+  description: string;
+  stack: string;
+  links: ProjectLink[];
+  screenshots?: Screenshot[];
+}[] = [
+  {
+    name: 'Birthday Buzz',
+    logo: birthdayBuzzLogo,
+    logoAlt: 'Birthday Buzz logo',
+    description:
+      'An iOS and macOS app and widget that turns birthdays into a daily reach-out checklist. Morning and evening notifications; overdue birthdays stay flagged until you check in.',
+    stack: 'Swift · SwiftUI · SwiftData · WidgetKit',
+    links: [
+      { label: 'App Store: coming soon' },
+      { label: 'Source ↗', href: 'https://github.com/sophiesaunders/BirthdayBuzz' },
+      { label: 'Privacy policy ↗', href: 'https://sophiesaunders.github.io/BirthdayBuzz/privacy-policy.html' },
+    ],
+  },
+  {
+    name: 'Tunio',
+    logo: tunioLogo,
+    logoAlt: 'Tunio logo',
+    description:
+      'A musical tuner for iOS and macOS that works with any instrument. It listens to the microphone, finds the note accurately, and has a sharps/flats toggle.',
+    stack: 'Swift · SwiftUI · AudioKit',
+    links: [{ label: 'Source ↗', href: 'https://github.com/sophiesaunders/tunio' }],
+  },
+  {
+    name: 'The Frugal Zoomer',
+    logo: frugalZoomerLogo,
+    logoAlt: 'The Frugal Zoomer logo',
+    description:
+      'My personal finance blog, running since 2020. Notes on saving, investing and spending on purpose.',
+    stack: 'Writing · since 2020',
+    links: [{ label: 'frugalzoomer.com ↗', href: links.blog }],
+  },
+];
+
+const jobs: {
+  org: string;
+  dates: string;
+  roles: { title: string; dates?: string }[];
+  detail?: string;
+}[] = [
+  {
+    org: 'CrowdStrike',
+    dates: 'Jul 2024 – now',
+    roles: [
+      { title: 'Senior Sensor Engineer', dates: 'Aug 2026 – now' },
+      { title: 'Sensor Engineer III', dates: 'Jul 2024 – Aug 2026' },
+    ],
+    detail:
+      'macOS Falcon sensor: IPC and Endpoint Security work in C, C++, Swift and Python.',
+  },
+  {
+    org: 'VMware Carbon Black',
+    dates: 'Aug 2020 – Apr 2024',
+    roles: [
+      { title: 'Software Engineer II', dates: 'Aug 2023 – Apr 2024' },
+      { title: 'Software Engineer I', dates: 'Jun 2021 – Aug 2023' },
+      { title: 'Associate Software Engineer', dates: 'Aug 2020 – Jun 2021' },
+    ],
+    detail:
+      'macOS EDR/NGAV sensor. Cut product timeouts by 44% by fixing long-standing networking bugs, built tamper protection on 14 Endpoint Security event handlers, and ran 52 sprints as Scrum Master.',
+  },
+  {
+    org: 'Collins Aerospace',
+    dates: 'Summers 2018, 2019',
+    roles: [{ title: 'Software Engineering Intern' }],
+    detail: 'Python test automation for the Boeing 777X proximity system.',
+  },
+  {
+    org: 'Tufts University',
+    dates: '2016 – 2020',
+    roles: [{ title: 'BS, Computer Engineering' }],
+    detail: 'Summa cum laude; minor in Spanish.',
+  },
+]
+
+// Optional photo beside "Off the clock". To add one, put it in src/assets/, import it above, and set e.g.
+// const aboutPhoto = { src: hikingPhoto, alt: 'Sophie hiking in the Rockies' };
+const aboutPhoto: { src: ImageMetadata; alt: string } | undefined = {
+  src: hikingPhoto,
+  alt: 'Sophie, seen from behind in a beanie and hiking jacket, looking out at rocky mountain peaks',
+};
+
+const description =
+  'Sophie Saunders is a Senior Sensor Engineer at CrowdStrike, working on the macOS Falcon sensor. She builds iOS and macOS apps on the side, including Birthday Buzz and Tunio, and writes The Frugal Zoomer blog.';
+const external = { target: '_blank', rel: 'noopener' };
+---
+<Base title="Sophie Saunders · Security software engineer" description={description}>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand" href="/">sophie<span>.</span>saunders</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#projects">projects</a>
+          <a href="#experience">experience</a>
+          <a href="#about">about</a>
+          <a href="#contact">contact</a>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro">
+        <div class="hero-id">
+          <Image src={profile} alt="Sophie Saunders" width={128} height={128} loading="eager" fetchpriority="high" />
+          <p>Sophie Saunders<br />Middlebury, VT → Boston, MA → Arvada, CO</p>
+        </div>
+        <h1 id="intro">I write security software for a living, and ship <em>little apps</em> for fun.</h1>
+        <p class="lede">
+          I'm a Senior Sensor Engineer at CrowdStrike, on the macOS team for the Falcon sensor: the
+          lightweight agent that watches computers for cyber threats. These days I'm on a new team
+          rethinking how the sensor is built, working mostly in C and C++ on IPC and Apple's Endpoint
+          Security framework. On evenings and weekends I build iOS and macOS apps in Swift and write a
+          personal finance blog.
+        </p>
+        <div class="chips">
+          <a class="chip" href={links.github} {...external}>GitHub ↗</a>
+          <a class="chip" href={links.linkedin} {...external}>LinkedIn ↗</a>
+          <a class="chip" href={links.resume} {...external}>Resume.pdf ↗</a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Personal projects</h2>
+        {projects.map((project) => (
+          <article class="project">
+            <Image src={project.logo} alt={project.logoAlt} width={192} height={192} />
+            <div>
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
+              {project.screenshots && (
+                <ul class="shots" aria-label={`${project.name} screenshots`}>
+                  {project.screenshots.map((shot) => (
+                    <li>
+                      <Image src={shot.src} alt={shot.alt} height={400} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="meta">
+              <span class="note">{project.stack}</span>
+              {project.links.map((link) =>
+                link.href ? (
+                  <a href={link.href} {...external}>{link.label}</a>
+                ) : (
+                  <span class="note">{link.label}</span>
+                ),
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ul class="jobs">
+          {jobs.map((job) => (
+            <li class="job">
+              <div class="job-head">
+                <strong>{job.org}</strong>
+                <span class="dates">{job.dates}</span>
+              </div>
+              <ul class="roles">
+                {job.roles.map((role) => (
+                  <li>
+                    <span>{role.title}</span>
+                    {role.dates && <span class="dates">{role.dates}</span>}
+                  </li>
+                ))}
+              </ul>
+              {job.detail && <p class="detail">{job.detail}</p>}
+            </li>
+          ))}
+        </ul>
+        <a class="resume-link" href={links.resume} {...external}>Full resume (PDF) ↗</a>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">Off the clock</h2>
+        <div class:list={['about-body', { 'has-photo': aboutPhoto }]}>
+          <p>
+            I hike, travel, read, and bake. I play the flute pretty well and the guitar pretty poorly.
+            I'm a personal finance nerd, I'll always pick pasta, and the only video games I really play
+            are Breath of the Wild and Tears of the Kingdom.
+          </p>
+          {aboutPhoto && (
+            <Image
+              src={aboutPhoto.src}
+              alt={aboutPhoto.alt}
+              widths={[480, 832, 1024]}
+              sizes="(max-width: 880px) calc(100vw - 48px), 832px"
+              class="about-photo"
+            />
+          )}
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Say hello</h2>
+        <p class="intro">
+          Send me a note, or find me on <a href={links.linkedin} {...external}>LinkedIn</a>.
+        </p>
+        <ContactForm />
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} Sophie Saunders</span>
+    </footer>
+  </div>
+</Base>
